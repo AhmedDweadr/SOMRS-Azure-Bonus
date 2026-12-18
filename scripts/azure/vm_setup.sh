@@ -60,35 +60,19 @@ setenv HTTP_PORT 80
 setenv HTTPS_PORT 443
 setenv SITE_ADDRESS "$FQDN"
 setenv AZURE_STORAGE_ACCOUNT "$SA"
-setenv LLM_BASE_URL ""
-setenv LLM_MODEL ""
-setenv LLM_API_KEY ""
 sed -i "s|^SITE_ADDRESS=.*|SITE_ADDRESS=$FQDN|; s|^AZURE_STORAGE_ACCOUNT=.*|AZURE_STORAGE_ACCOUNT=$SA|" .env
 
-echo "== Containers"
+echo "== Containers (web, db and caddy only: no MCP server and no AI agent on Azure)"
 C="sudo docker compose -f compose.yaml -f compose.azure.yaml"
-$C up -d --build
+sudo docker rm -f somrs-mcp somrs-agent >/dev/null 2>&1 || true   # containers from before the MCP/agent removal
+$C up -d --build db web caddy
 healthy() { [ "$(sudo docker inspect -f '{{.State.Health.Status}}' "$1" 2>/dev/null)" = healthy ]; }
 for _ in $(seq 1 60); do healthy somrs-web && break; sleep 5; done
 healthy somrs-web || { echo "ERROR: site did not become healthy"; sudo docker ps -a; exit 1; }
 echo "SITE OK"
 
-echo "== Schema and agent tokens"
+echo "== Schema"
 DOCKER="sudo docker" scripts/migrate.sh
-NEW=0
-agent_token() {   # <ENV_NAME> <principal> <role>   (same logic as scripts/server_setup.sh)
-  grep -q "^$1=[a-f0-9]\{64\}$" .env && return 0
-  DOCKER="sudo docker" scripts/token.sh revoke "$2" >/dev/null
-  local t; t=$(DOCKER="sudo docker" scripts/token.sh create "$2" "$3" | tail -1)
-  [[ "$t" =~ ^[a-f0-9]{64}$ ]] || { echo "ERROR: could not create the $2 token"; exit 1; }
-  sed -i "/^$1=/d" .env; echo "$1=$t" >> .env; NEW=1
-}
-agent_token AGENT_READONLY_TOKEN agent-readonly readonly
-agent_token AGENT_STAFF_TOKEN agent-staff staff
-grep -q '^AGENT_SHARED_SECRET=.' .env || { sed -i '/^AGENT_SHARED_SECRET=/d' .env; echo "AGENT_SHARED_SECRET=$(openssl rand -hex 32)" >> .env; NEW=1; }
-if [ "$NEW" = 1 ]; then $C up -d web agent >/dev/null; fi
-for _ in $(seq 1 30); do healthy somrs-mcp && healthy somrs-agent && break; sleep 4; done
-healthy somrs-mcp && healthy somrs-agent || { echo "ERROR: mcp or agent not healthy"; sudo docker ps -a; exit 1; }
 
 echo "== HTTPS"
 for _ in $(seq 1 36); do
@@ -98,5 +82,4 @@ done
   echo "ERROR: https://$FQDN has no valid certificate yet. Port 443 must be open in the NSG."
   sudo docker logs --tail 15 somrs-caddy; exit 1; }
 echo "HTTPS OK: https://$FQDN"
-grep -q '^LLM_API_KEY=.' .env || echo "NOTE: no LLM key: the AI assistant page answers with an error; the rest of the site works."
 echo "ALL OK"

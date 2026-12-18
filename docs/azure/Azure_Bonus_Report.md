@@ -48,8 +48,7 @@ password is set.
 **Deployment.** `scripts/azure/deploy.sh` copies the project with `rsync` and runs
 `scripts/azure/vm_setup.sh` on the VM. That script mounts the data disk, installs Docker, writes
 `.env` with random passwords, starts the five containers with
-`docker compose -f compose.yaml -f compose.azure.yaml up -d --build`, creates the agent's API
-tokens and waits until `https://<fqdn>/health.php` answers through Caddy. The public IP has a DNS
+`docker compose -f compose.yaml -f compose.azure.yaml up -d --build db web caddy`, and waits until `https://<fqdn>/health.php` answers through Caddy. The public IP has a DNS
 label (`somrs-aiu`), so Azure gives a stable name, `somrs-aiu.denmarkeast.cloudapp.azure.com`, and
 Caddy obtained a Let's Encrypt certificate for it through the TLS-ALPN challenge on port 443
 (issuer `Let's Encrypt YE1`, valid until 18 March 2027). We submitted a report with a photo from
@@ -75,7 +74,7 @@ link that Azure's udev rules create, and `/etc/fstab` uses the filesystem UUID.
 | Private NSG rule 4000 | Deny all from `Internet` |
 
 From outside we checked that 443 answers, and that TCP connections to 80, 3306 and 8080 fail.
-`/api.php` returns 404 (Caddy blocks it) and `/mcp` without a token returns 401. MySQL has no
+`/api.php` returns 404 (Caddy blocks it). MySQL has no
 published port in Docker, so even a mistaken NSG rule would not expose it.
 
 The private subnet is intentionally empty. It is where a database tier would move if MySQL were
@@ -237,8 +236,8 @@ acted on.
 - The VM was created without Trusted Launch (Secure Boot and vTPM). Azure suggested it, and
   `--security-type TrustedLaunch` would enable it.
 - SSH is limited to one home IP. If the ISP changes it, the NSG rule has to be updated.
-- On Azure no LLM key was configured, so the AI assistant page returns a clear error. The MCP
-  endpoint still enforces tokens (401). The bonus is about the cloud services, not the agent.
+- On Azure the AI agent and the MCP server are not deployed. The Azure part runs only the web,
+  database and Caddy containers, so the AI work is described for AWS only.
 - The two detached disks left by the recovery runs are still billed until `cleanup.sh` runs.
 
 ## Appendix: files
