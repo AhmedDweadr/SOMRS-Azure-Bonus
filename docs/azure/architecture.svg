@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3d9a"/></marker>
+  </defs>
+  <rect width="1000" height="660" fill="#ffffff"/>
+
+  <!-- clients -->
+  <text x="20" y="30" font-weight="bold" fill="#333">Clients</text>
+  <rect x="20" y="45" width="140" height="50" rx="6" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="90" y="66" text-anchor="middle" font-weight="bold">Browser</text>
+  <text x="90" y="83" text-anchor="middle" font-size="10">student / staff</text>
+  <rect x="20" y="115" width="140" height="64" rx="6" fill="#eef7ee" stroke="#2e7d32"/>
+  <text x="90" y="136" text-anchor="middle" font-weight="bold">Admin laptop</text>
+  <text x="90" y="152" text-anchor="middle" font-size="10">az CLI (Entra ID login)</text>
+  <text x="90" y="166" text-anchor="middle" font-size="10">SSH key, one IP /32</text>
+
+  <!-- subscription / RG -->
+  <rect x="190" y="15" width="790" height="630" rx="10" fill="none" stroke="#8a96a5" stroke-dasharray="6 4"/>
+  <text x="205" y="35" font-weight="bold" fill="#555">Azure for Students · region denmarkeast · resource group somrs-rg</text>
+
+  <!-- VNet -->
+  <rect x="205" y="50" width="520" height="580" rx="8" fill="#f7f9fc" stroke="#1f4e79"/>
+  <text x="220" y="70" font-weight="bold" fill="#1f4e79">VNet somrs-vnet 10.1.0.0/16</text>
+
+  <!-- public subnet -->
+  <rect x="220" y="80" width="490" height="400" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="235" y="98" font-weight="bold">Subnet somrs-public 10.1.1.0/24</text>
+  <text x="235" y="114" font-size="10" fill="#555">NSG somrs-public-nsg: 443 from Internet · 22 from admin /32 · default DenyAllInBound</text>
+
+  <!-- VM -->
+  <rect x="240" y="125" width="450" height="270" rx="6" fill="#fffdf3" stroke="#b08900"/>
+  <text x="255" y="143" font-weight="bold">VM somrs-vm · Standard_B2s · Ubuntu 24.04 · Docker Compose</text>
+  <text x="255" y="158" font-size="10" fill="#555">system-assigned managed identity · NIC somrs-nic</text>
+
+  <rect x="255" y="175" width="120" height="50" rx="5" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="315" y="196" text-anchor="middle" font-weight="bold">caddy</text>
+  <text x="315" y="212" text-anchor="middle" font-size="10">HTTPS :443 · LE cert</text>
+  <rect x="410" y="175" width="120" height="50" rx="5" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="470" y="196" text-anchor="middle" font-weight="bold">web</text>
+  <text x="470" y="212" text-anchor="middle" font-size="10">PHP + api.php</text>
+  <rect x="560" y="175" width="115" height="50" rx="5" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="617" y="196" text-anchor="middle" font-weight="bold">db</text>
+  <text x="617" y="212" text-anchor="middle" font-size="10">MySQL 8, no port</text>
+  <rect x="410" y="250" width="120" height="50" rx="5" fill="#fff8e1" stroke="#b08900"/>
+  <text x="470" y="271" text-anchor="middle" font-weight="bold">mcp</text>
+  <text x="470" y="287" text-anchor="middle" font-size="10">/mcp, 401 w/o token</text>
+  <rect x="410" y="325" width="120" height="50" rx="5" fill="#f3eefa" stroke="#6a3d9a"/>
+  <text x="470" y="346" text-anchor="middle" font-weight="bold">agent</text>
+  <text x="470" y="362" text-anchor="middle" font-size="10">internal only</text>
+  <line x1="375" y1="200" x2="408" y2="200" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="530" y1="200" x2="558" y2="200" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M340,225 L340,275 L408,275" fill="none" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="470" y1="250" x2="470" y2="227" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="470" y1="325" x2="470" y2="302" stroke="#6a3d9a" stroke-width="1.5" marker-end="url(#p)"/>
+
+  <!-- /data mount -->
+  <rect x="560" y="300" width="115" height="75" rx="5" fill="#ffffff" stroke="#555" stroke-dasharray="4 3"/>
+  <text x="617" y="320" text-anchor="middle" font-weight="bold">/data</text>
+  <text x="617" y="336" text-anchor="middle" font-size="10">/data/mysql</text>
+  <text x="617" y="350" text-anchor="middle" font-size="10">/data/uploads</text>
+  <text x="617" y="364" text-anchor="middle" font-size="10">(LUN 0, ext4)</text>
+  <line x1="617" y1="225" x2="617" y2="298" stroke="#555" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- public ip -->
+  <rect x="240" y="410" width="210" height="55" rx="5" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="345" y="431" text-anchor="middle" font-weight="bold">Public IP somrs-ip</text>
+  <text x="345" y="448" text-anchor="middle" font-size="10">Standard, static, DNS label</text>
+  <text x="345" y="460" text-anchor="middle" font-size="9">somrs-aiu.denmarkeast.cloudapp.azure.com</text>
+
+  <!-- private subnet -->
+  <rect x="220" y="495" width="490" height="120" rx="6" fill="#ffffff" stroke="#8a96a5"/>
+  <text x="235" y="515" font-weight="bold">Subnet somrs-private 10.1.2.0/24</text>
+  <text x="235" y="533" font-size="10" fill="#555">NSG somrs-private-nsg: Deny-Internet-Inbound (prio 4000)</text>
+  <text x="235" y="549" font-size="10" fill="#555">defaultOutboundAccess = false (no route to the Internet)</text>
+  <text x="235" y="565" font-size="10" fill="#555">service endpoint Microsoft.Storage</text>
+  <text x="235" y="590" font-size="10" font-style="italic" fill="#555">Empty: reserved for a future database tier (no public IPs here)</text>
+
+  <!-- disks & snapshots -->
+  <rect x="745" y="60" width="220" height="80" rx="6" fill="#ffffff" stroke="#555"/>
+  <text x="855" y="82" text-anchor="middle" font-weight="bold">Managed data disk</text>
+  <text x="855" y="99" text-anchor="middle" font-size="10">16 GB StandardSSD_LRS (E4)</text>
+  <text x="855" y="114" text-anchor="middle" font-size="10">host caching ReadOnly</text>
+  <text x="855" y="129" text-anchor="middle" font-size="10">attached at LUN 0</text>
+  <rect x="745" y="165" width="220" height="50" rx="6" fill="#ffffff" stroke="#555"/>
+  <text x="855" y="186" text-anchor="middle" font-weight="bold">Incremental snapshot</text>
+  <text x="855" y="203" text-anchor="middle" font-size="10">az snapshot create</text>
+  <rect x="745" y="240" width="220" height="50" rx="6" fill="#ffffff" stroke="#555"/>
+  <text x="855" y="261" text-anchor="middle" font-weight="bold">Restored disk</text>
+  <text x="855" y="278" text-anchor="middle" font-size="10">az disk create --source snapshot</text>
+  <line x1="855" y1="140" x2="855" y2="163" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+  <line x1="855" y1="215" x2="855" y2="238" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M745,100 L700,100 L700,330 L677,330" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <path d="M745,265 L715,265" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="740" y="310" font-size="9" fill="#555">swap at LUN 0 on recovery</text>
+
+  <!-- storage account -->
+  <rect x="745" y="335" width="220" height="210" rx="6" fill="#f4faf4" stroke="#2e7d32"/>
+  <text x="855" y="356" text-anchor="middle" font-weight="bold">Storage account</text>
+  <text x="855" y="372" text-anchor="middle" font-size="10">StorageV2 · Standard_LRS</text>
+  <text x="855" y="386" text-anchor="middle" font-size="10">HTTPS only · TLS 1.2</text>
+  <text x="855" y="400" text-anchor="middle" font-size="10">no public blobs · no shared keys</text>
+  <rect x="760" y="415" width="190" height="45" rx="5" fill="#ffffff" stroke="#2e7d32"/>
+  <text x="855" y="434" text-anchor="middle" font-weight="bold">container backups</text>
+  <text x="855" y="450" text-anchor="middle" font-size="10">MySQL dumps from the VM</text>
+  <rect x="760" y="475" width="190" height="55" rx="5" fill="#ffffff" stroke="#2e7d32"/>
+  <text x="855" y="494" text-anchor="middle" font-weight="bold">container files</text>
+  <text x="855" y="510" text-anchor="middle" font-size="10">upload / download</text>
+  <text x="855" y="523" text-anchor="middle" font-size="10">user delegation SAS (read, 15 min)</text>
+
+  <!-- RBAC legend -->
+  <rect x="745" y="560" width="220" height="75" rx="6" fill="#ffffff" stroke="#6a3d9a"/>
+  <text x="855" y="578" text-anchor="middle" font-weight="bold" fill="#6a3d9a">RBAC (least privilege)</text>
+  <text x="755" y="595" font-size="9.5">VM identity: Blob Data Contributor @ backups</text>
+  <text x="755" y="610" font-size="9.5">Admin user: Blob Data Contributor @ files</text>
+  <text x="755" y="625" font-size="9.5">Admin user: Blob Delegator @ account</text>
+
+  <!-- flows -->
+  <path d="M160,70 L180,70 L180,437 L238,437" fill="none" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="168" y="62" font-size="10" fill="#1f4e79">HTTPS 443</text>
+  <path d="M160,150 L170,150 L170,452 L238,452" fill="none" stroke="#2e7d32" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="105" y="205" font-size="10" fill="#2e7d32">SSH 22</text>
+  <line x1="345" y1="410" x2="345" y2="397" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M690,160 L730,160 L730,437 L758,437" fill="none" stroke="#6a3d9a" stroke-width="1.6" marker-end="url(#p)"/>
+  <text x="694" y="152" font-size="9" fill="#6a3d9a">IMDS token</text>
+  <path d="M90,179 L90,650 L740,650 L740,505 L758,505" fill="none" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#g)"/>
+  <text x="100" y="642" font-size="10" fill="#2e7d32">az storage blob · SAS (HTTPS)</text>
+</svg>

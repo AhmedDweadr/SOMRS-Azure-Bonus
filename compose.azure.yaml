@@ -1,0 +1,18 @@
+# Azure VM override: docker compose -f compose.yaml -f compose.azure.yaml up -d --build
+# scripts/azure/vm_setup.sh writes HTTP_PORT=80, HTTPS_PORT=443 and SITE_ADDRESS=<fqdn> in the VM .env.
+# All persistent data lives on the Azure Managed Disk mounted on /data (LUN 0), so it survives the
+# containers, and a disk snapshot captures the database and the photos together.
+# S3_BUCKET stays empty on Azure: photos are stored on that disk (frontend/public/storage.php).
+services:
+  db:
+    volumes:
+      - /data/mysql:/var/lib/mysql
+  web:
+    environment:
+      S3_BUCKET: ""
+      AWS_ACCESS_KEY_ID: ""
+      AWS_SECRET_ACCESS_KEY: ""
+      S3_ENDPOINT: ""
+      S3_PUBLIC_ENDPOINT: ""
+    volumes:
+      - /data/uploads:/var/www/uploads

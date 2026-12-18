@@ -1,0 +1,32 @@
+# Reverse proxy in front of SOMRS.
+# SITE_ADDRESS is the public domain on EC2 (e.g. somrs.duckdns.org): Caddy gets and renews a
+# Let's Encrypt certificate and serves HTTPS on 443. Locally SITE_ADDRESS=:80 serves plain HTTP.
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	# The MCP endpoint. The MCP container checks the bearer token on every request.
+	@mcp path /mcp /mcp/*
+	handle @mcp {
+		reverse_proxy mcp:8000
+	}
+
+	# The JSON API is internal: only the MCP server calls it, over the Docker network.
+	handle /api.php* {
+		respond "Not found" 404
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+	}
+	log {
+		output stdout
+		format json
+	}
+}

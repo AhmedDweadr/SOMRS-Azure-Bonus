@@ -1,0 +1,5 @@
+.env
+data/
+*.pem
+__pycache__/
+scripts/azure/azure_resources.env
