@@ -23,7 +23,7 @@ if (in_array($fs, STATUSES, true)) { $sql .= ' AND status=?'; $p[] = $fs; }
 if (in_array($fc, CATEGORIES, true)) { $sql .= ' AND category=?'; $p[] = $fc; }
 $st = db()->prepare($sql . ' ORDER BY id DESC'); $st->execute($p); $rows = $st->fetchAll();
 header_html('Staff dashboard'); ?>
-<h1>Staff dashboard <a class="muted small" href="?logout=1">logout</a></h1>
+<h1>Staff dashboard <a class="muted small" href="assistant.php">AI assistant</a> <a class="muted small" href="?logout=1">logout</a></h1>
 <form method="get" class="card inline">
 <select name="fs"><option value="">All statuses</option><?php foreach (STATUSES as $s): ?><option <?= $fs===$s?'selected':'' ?>><?= e($s) ?></option><?php endforeach; ?></select>
 <select name="fc"><option value="">All categories</option><?php foreach (CATEGORIES as $c): ?><option <?= $fc===$c?'selected':'' ?>><?= e($c) ?></option><?php endforeach; ?></select>

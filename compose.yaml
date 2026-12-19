@@ -36,6 +36,8 @@ services:
       DB_USER: ${MYSQL_USER}
       DB_PASS: ${MYSQL_PASSWORD}
       STAFF_PASSWORD: ${STAFF_PASSWORD}
+      AGENT_URL: http://agent:8000/chat
+      AGENT_SHARED_SECRET: ${AGENT_SHARED_SECRET:-}
       S3_BUCKET: ${S3_BUCKET:-}
       AWS_REGION: ${AWS_REGION:-us-east-1}
       S3_ENDPOINT: ${S3_ENDPOINT:-}
@@ -48,6 +50,43 @@ services:
     networks:
       somrs_net:
         ipv4_address: 172.20.0.10
+
+  # --- AI agent and MCP bonus ---
+  mcp:
+    build: ./mcp_server
+    image: somrs-mcp
+    container_name: somrs-mcp
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      API_BASE: http://web/api.php
+    # No published port: reached only through caddy at /mcp.
+    networks:
+      somrs_net:
+        ipv4_address: 172.20.0.12
+
+  agent:
+    build: ./agent
+    image: somrs-agent
+    container_name: somrs-agent
+    restart: unless-stopped
+    depends_on:
+      mcp:
+        condition: service_healthy
+    environment:
+      MCP_URL: http://mcp:8000/mcp
+      AGENT_SHARED_SECRET: ${AGENT_SHARED_SECRET:-}
+      AGENT_READONLY_TOKEN: ${AGENT_READONLY_TOKEN:-}
+      AGENT_STAFF_TOKEN: ${AGENT_STAFF_TOKEN:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    # No published port and no route in caddy: only the web container calls it.
+    networks:
+      somrs_net:
+        ipv4_address: 172.20.0.13
 
   caddy:
     image: caddy:2.10-alpine

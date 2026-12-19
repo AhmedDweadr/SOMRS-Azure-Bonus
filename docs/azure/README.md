@@ -1,6 +1,6 @@
 # SOMRS on Microsoft Azure (bonus)
 
-The same SOMRS application, without the AI agent and MCP server, deployed on Azure with the
+The same SOMRS application (5 containers: caddy, web, db, mcp, agent) deployed on Azure with the
 Azure CLI only. Nothing in the application code changed: photos go to the managed disk because
 `S3_BUCKET` is empty (`frontend/public/storage.php`), and `compose.azure.yaml` puts MySQL and the
 photos on `/data`.
@@ -20,7 +20,10 @@ flowchart LR
         nic[NIC somrs-nic] --- vm
         subgraph vm["VM somrs-vm · Standard_B2s · Ubuntu 24.04"]
           caddy[caddy :443] --> web[web PHP]
+          caddy --> mcp[mcp /mcp]
           web --> db[(MySQL)]
+          agent[agent] --> mcp
+          mcp --> web
         end
       end
       subgraph priv["Subnet somrs-private 10.1.2.0/24<br/>NSG: deny Internet · no default outbound"]

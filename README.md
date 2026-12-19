@@ -2,8 +2,8 @@
 
 SOMRS (Smart Organization Maintenance Reporting System) is a maintenance-report web app: a student
 reports a fault with a photo and gets a tracking number, and staff update its status. It runs as
-three Docker containers on Azure: `caddy` (HTTPS), `web` (PHP) and `db` (MySQL 8). The AI agent and
-MCP server run only in the AWS deployment.
+five Docker containers: `caddy` (HTTPS), `web` (PHP), `db` (MySQL 8), `mcp` (MCP server) and
+`agent` (AI agent).
 
 The main course project runs it on AWS (EC2, EBS, S3). This repository contains the same application
 deployed on **Azure** with the Azure CLI only: a Linux VM with Docker, a VNet with public and private
@@ -20,8 +20,8 @@ managed identity.
 
 | Path | Contents |
 |---|---|
-| `frontend/`, `db/`, `caddy/` | The application and its Dockerfiles |
-| `compose.yaml` | The services, an internal network, health checks (Azure starts `db`, `web` and `caddy`) |
+| `frontend/`, `db/`, `mcp_server/`, `agent/`, `caddy/` | The application and its Dockerfiles |
+| `compose.yaml` | The five containers, an internal network, health checks |
 | `compose.azure.yaml` | Azure override: MySQL files and photos on the managed disk (`/data`) |
 | `scripts/azure/` | Provisioning, deployment, backup, SAS demo, snapshot recovery, cleanup |
 | `scripts/migrate.sh`, `scripts/token.sh` | Schema updates and API tokens (used by `vm_setup.sh`) |

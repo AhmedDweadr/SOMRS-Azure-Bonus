@@ -6,7 +6,13 @@
 }
 
 {$SITE_ADDRESS} {
-	# The JSON API is internal: only the web container calls it, over the Docker network.
+	# The MCP endpoint. The MCP container checks the bearer token on every request.
+	@mcp path /mcp /mcp/*
+	handle @mcp {
+		reverse_proxy mcp:8000
+	}
+
+	# The JSON API is internal: only the MCP server calls it, over the Docker network.
 	handle /api.php* {
 		respond "Not found" 404
 	}
